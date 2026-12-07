@@ -1,20 +1,39 @@
 name: Sync Substack writing
+
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "substack-posts.json"
   schedule:
     - cron: "17 */6 * * *"
+
 permissions:
   contents: write
+
+concurrency:
+  group: sync-substack-writing
+  cancel-in-progress: false
+
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Check out repository
+        uses: actions/checkout@v4
         with:
-          python-version: "3.x"
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Fetch latest Substack posts
         run: python scripts/sync_substack.py
+
       - name: Commit updated feed when changed
         run: |
           git config user.name "github-actions[bot]"
@@ -22,7 +41,7 @@ jobs:
           git add substack-posts.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: sync latest Substack posts"
-            git push
+            git push origin HEAD:main
           else
             echo "Substack feed is already up to date."
           fi
