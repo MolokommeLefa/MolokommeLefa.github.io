@@ -15,3 +15,51 @@
 
 /* Live Substack RSS feed */
 .writing{background:#eeede8}.writing-intro{display:flex;justify-content:space-between;align-items:end;gap:30px;margin:-15px 0 42px}.writing-intro>p{max-width:570px;font-size:14px;line-height:1.85;color:#55564f;margin:0}.writing-link{display:inline-flex;gap:22px;align-items:center;white-space:nowrap;padding:13px 17px;background:var(--ink);color:#f5f4f0;font-size:11px;transition:background .2s,color .2s}.writing-link span{color:var(--lime)}.writing-link:hover{background:var(--lime);color:var(--ink)}.writing-link:hover span{color:var(--ink)}.writing-feed-head{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:14px 0;font:9px var(--mono);letter-spacing:.06em;color:#62635c}.writing-posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;border-bottom:1px solid var(--line)}.writing-post{padding:24px 0 28px;border-top:1px solid var(--line);min-width:0}.writing-post-date{font:9px var(--mono);color:#62635c;text-transform:uppercase;letter-spacing:.05em;margin:0 0 16px}.writing-post h3{font-size:clamp(18px,2vw,24px);line-height:1.16;letter-spacing:-.055em;font-weight:500;margin:0 0 12px}.writing-post h3 a:hover{text-decoration:underline;text-underline-offset:4px}.writing-post-summary{font-size:12px;line-height:1.8;color:#55564f;min-height:65px;margin:0 0 19px}.writing-read{font:9px var(--mono);letter-spacing:.04em;border-bottom:1px solid;padding-bottom:5px}.writing-loading,.writing-empty{padding:28px 0;color:#62635c;font-size:13px}.writing-empty a{display:inline-block;margin-top:10px;border-bottom:1px solid;padding-bottom:4px;color:var(--ink)}.writing-footnote{font:9px var(--mono);color:#62635c;margin:17px 0 0}@media(max-width:800px){.writing-posts{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}}@media(max-width:600px){.writing-intro{align-items:flex-start;flex-direction:column;margin-top:-10px}.writing-posts{grid-template-columns:1fr}.writing-post-summary{min-height:0}.writing-feed-head{font-size:8px}}
+
+
+/* Quiet motion system: reveal, hover and ambient movement */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .reveal {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    transition: opacity 700ms cubic-bezier(.2,.7,.2,1), transform 700ms cubic-bezier(.2,.7,.2,1);
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible { opacity: 1; transform: translate3d(0,0,0); }
+  .reveal[data-reveal="left"] { transform: translate3d(-20px,0,0); }
+  .reveal[data-reveal="left"].is-visible { transform: translate3d(0,0,0); }
+  .reveal[data-reveal="right"] { transform: translate3d(20px,0,0); }
+  .reveal[data-reveal="right"].is-visible { transform: translate3d(0,0,0); }
+  .reveal[data-delay="1"] { transition-delay: 90ms; }
+  .reveal[data-delay="2"] { transition-delay: 180ms; }
+  .reveal[data-delay="3"] { transition-delay: 270ms; }
+  .hero h1 { animation: hero-arrive 900ms cubic-bezier(.2,.7,.2,1) both; }
+  .hero .eyebrow { animation: hero-fade 650ms 100ms both; }
+  .hero .intro { animation: hero-fade 750ms 220ms both; }
+  .hero-actions { animation: hero-fade 750ms 340ms both; }
+  .orbit.a { animation: orbit-drift 22s ease-in-out infinite alternate; }
+  .orbit.b { animation: orbit-drift 28s ease-in-out infinite alternate-reverse; }
+  .dot { animation: status-pulse 2.8s ease-in-out infinite; }
+  .project-art { transition: transform 650ms cubic-bezier(.2,.7,.2,1), filter 650ms; }
+  .project:hover .project-art { transform: translateY(-5px); filter: saturate(1.06); }
+  .project .project-info h3 { transition: transform 350ms ease; }
+  .project:hover .project-info h3 { transform: translateX(3px); }
+  .tool-group, .skill, .writing-post { transition: border-color 250ms ease, transform 350ms ease; }
+  .tool-group:hover { transform: translateY(-3px); }
+  .writing-post:hover { transform: translateY(-3px); }
+  .nav-links a { transition: color 200ms ease, opacity 200ms ease; }
+  .nav-links a:hover { opacity: .65; }
+  .scroll-link span { animation: nudge-down 1.8s ease-in-out infinite; }
+}
+@keyframes hero-arrive { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes hero-fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes orbit-drift { from { transform: translate3d(0,0,0) rotate(0deg); } to { transform: translate3d(12px,-10px,0) rotate(7deg); } }
+@keyframes status-pulse { 0%,100% { box-shadow: 0 0 0 4px #639d401c; } 50% { box-shadow: 0 0 0 7px #639d400d; } }
+@keyframes nudge-down { 0%,100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .hero h1, .hero .eyebrow, .hero .intro, .hero-actions { animation: none !important; }
+  .orbit, .dot, .scroll-link span { animation: none !important; }
+  .project-art, .project-info h3, .tool-group, .writing-post { transition: none !important; }
+}
